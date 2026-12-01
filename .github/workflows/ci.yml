@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/generated/**"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 docs/*.html
+
+      - name: Syntax-check scripts
+        run: for f in docs/*.js .github/scripts/*.mjs; do node --check "$f"; done
+
+      - name: Lint workflows
+        uses: raven-actions/actionlint@v2
+
+      - name: Check README links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --exclude 'komarev\.com' --exclude 'mailto:' --exclude 'tkctwasd\.github\.io' README.md
+          fail: true

@@ -1,33 +1,81 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy portfolio
 
 on:
   push:
     branches: [main]
     paths:
       - "docs/**"
+      - ".htmlvalidate.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One deployment at a time; never cancel a deploy that is already rolling out.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    name: Build & validate
     runs-on: ubuntu-latest
+    env:
+      PAGES_TOKEN: ${{ secrets.PAGES_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 docs/*.html
+
+      - name: Syntax-check scripts
+        run: for f in docs/*.js; do node --check "$f"; done
+
+      - name: Stamp sitemap
+        run: sed -i "s/__LASTMOD__/$(git log -1 --format=%cs -- docs)/" docs/sitemap.xml
+
+      # Pages must be set to "GitHub Actions" in Settings → Pages. If the optional
+      # PAGES_TOKEN secret (fine-grained PAT: Pages + Administration read/write) is
+      # present, the site is enabled automatically instead.
+      - name: Configure Pages (auto-enable)
+        if: ${{ env.PAGES_TOKEN != '' }}
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ env.PAGES_TOKEN }}
+
+      - name: Configure Pages
+        if: ${{ env.PAGES_TOKEN == '' }}
+        uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Smoke test
+        run: |
+          url="${{ steps.deployment.outputs.page_url }}"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url") && [ "$code" = 200 ] && echo "$url → 200" && exit 0
+            echo "attempt $i: $code"; sleep 10
+          done
+          exit 1
