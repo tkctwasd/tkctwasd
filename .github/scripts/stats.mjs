@@ -47,7 +47,6 @@ query($login: String!) {
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
-      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
@@ -142,8 +141,9 @@ const stats = {
   commits: cc.totalCommitContributions,
   prs: cc.totalPullRequestContributions,
   followers: user.followers.totalCount,
-  contributions:
-    cc.contributionCalendar.totalContributions + (cc.restrictedContributionsCount || 0),
+  // The calendar total already includes private contributions when the profile
+  // shows them, so restrictedContributionsCount must not be added on top.
+  contributions: cc.contributionCalendar.totalContributions,
   current,
   longest,
 };
