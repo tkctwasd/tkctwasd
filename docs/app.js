@@ -29,14 +29,14 @@
 
   const PHRASES = {
     en: [
-      "Unity · URP · IL2CPP · Burst + Jobs",
-      "Custom HLSL · GPU Instancing · SRP",
-      "60 FPS on potato phones.",
+      "clone → strip → build → ship",
+      "roblox reference → unity mobile",
+      "let the agents do the boring half.",
     ],
     vi: [
-      "Unity · URP · IL2CPP · Burst + Jobs",
-      "HLSL tự viết · GPU Instancing · SRP",
-      "60 FPS trên cả máy yếu.",
+      "clone → dọn → dựng → phát hành",
+      "game roblox tham khảo → unity mobile",
+      "để agent làm nửa việc nhàm chán.",
     ],
   };
 
@@ -134,7 +134,7 @@
     sections.forEach((s) => spy.observe(s));
   }
 
-  /* ── reveal, counters, skill bars ───────────────────── */
+  /* ── reveal, counters ───────────────────── */
 
   function countUp(el) {
     const target = Number(el.dataset.count || 0);
@@ -166,55 +166,30 @@
     $$("[data-count]").forEach(countUp);
   }
 
-  /* ── pointer flourishes ─────────────────────────────── */
+  /* ── WASD keycaps ───────────────────────────────────── */
 
-  if (!reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const glow = $("#cursorGlow");
-    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
+  const keyEls = new Map($$(".hero__keys [data-key]").map((el) => [el.dataset.key, el]));
+  const typingInField = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
 
-    window.addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY;
-      if (glow) glow.style.opacity = "1";
-    }, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || typingInField(e)) return;
+    keyEls.get(e.key.toLowerCase())?.classList.add("is-down");
+  });
+  window.addEventListener("keyup", (e) => {
+    keyEls.get(e.key.toLowerCase())?.classList.remove("is-down");
+  });
+  keyEls.forEach((el) => {
+    el.addEventListener("pointerdown", () => el.classList.add("is-down"));
+    ["pointerup", "pointerleave"].forEach((ev) => el.addEventListener(ev, () => el.classList.remove("is-down")));
+  });
 
-    (function follow() {
-      gx += (tx - gx) * 0.12;
-      gy += (ty - gy) * 0.12;
-      if (glow) glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      requestAnimationFrame(follow);
-    })();
+  /* ── hero dot grid ─────────────────────────────────── */
 
-    $$(".magnetic").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width / 2) * 0.22;
-        const dy = (e.clientY - r.top - r.height / 2) * 0.32;
-        el.style.transform = `translate(${dx}px, ${dy}px)`;
-      });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-    });
-
-    $$(".tilt").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transition = "none";
-        el.style.transform = `perspective(760px) rotateX(${-py * 7}deg) rotateY(${px * 7}deg) translateY(-4px)`;
-      });
-      el.addEventListener("pointerleave", () => {
-        el.style.transition = "";
-        el.style.transform = "";
-      });
-    });
-  }
-
-  /* ── hero constellation ─────────────────────────────── */
-
-  const canvas = $("#constellation");
+  const canvas = $("#dotgrid");
   if (canvas && !reduced) {
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, dpr = 1, points = [], raf = 0;
+    const GAP = 28;
+    let w = 0, h = 0, dpr = 1, raf = 0, t = 0;
     const pointer = { x: -9999, y: -9999 };
 
     function resize() {
@@ -224,62 +199,29 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = Math.min(Math.round((w * h) / 15000), 110);
-      points = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.24,
-        r: Math.random() * 1.5 + 0.6,
-      }));
     }
 
     function draw() {
       const light = root.dataset.theme === "light";
-      const dot  = light ? "109, 40, 217" : "167, 139, 250";
-      const link = light ? "109, 40, 217" : "129, 140, 248";
-
+      const base = light ? "22, 23, 15" : "241, 240, 232";
+      const hot  = light ? "93, 124, 0" : "198, 244, 50";
+      t += 0.012;
       ctx.clearRect(0, 0, w, h);
 
-      for (const p of points) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
-        if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${dot}, .65)`;
-        ctx.fill();
-      }
-
-      for (let i = 0; i < points.length; i++) {
-        for (let j = i + 1; j < points.length; j++) {
-          const a = points[i], b = points[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 > 16900) continue;
+      for (let y = GAP / 2; y < h; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const dx = x - pointer.x, dy = y - pointer.y;
+          const near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 170);
+          const wave = (Math.sin(x * 0.012 + y * 0.008 + t) + 1) * 0.5;
+          const r = 0.9 + near * 2.2 + wave * 0.35;
           ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${link}, ${(1 - d2 / 16900) * 0.24})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = near > 0.02
+            ? `rgba(${hot}, ${0.25 + near * 0.7})`
+            : `rgba(${base}, ${0.07 + wave * 0.07})`;
+          ctx.fill();
         }
       }
-
-      for (const p of points) {
-        const dx = p.x - pointer.x, dy = p.y - pointer.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > 28900) continue;
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(pointer.x, pointer.y);
-        ctx.strokeStyle = `rgba(236, 72, 153, ${(1 - d2 / 28900) * 0.4})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
       raf = requestAnimationFrame(draw);
     }
 

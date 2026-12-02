@@ -140,18 +140,18 @@ const stats = {
 
 const THEMES = {
   dark: {
-    bg0: "#0b0a16", bg1: "#140f26",
-    grid: "#8b93ff", gridOp: 0.06,
-    border: "rgba(255,255,255,.10)",
-    label: "#7c86a8", value: "#eceaf5", muted: "#5d6480",
-    cell: ["#1b1930", "#3b2f6b", "#5b3fa8", "#8b5cf6", "#c084fc"],
+    bg0: "#0d0e0b", bg1: "#13140f",
+    grid: "#f1f0e8", gridOp: 0.06,
+    border: "rgba(255,255,255,.09)",
+    label: "#7d7b70", value: "#f1f0e8", muted: "#5c5b52",
+    cell: ["#1e1f19", "#3d4d12", "#6a8a1c", "#9cc72a", "#c6f432"],
   },
   light: {
-    bg0: "#ffffff", bg1: "#f5f4ff",
-    grid: "#6d28d9", gridOp: 0.07,
-    border: "rgba(15,12,40,.12)",
-    label: "#78758f", value: "#14122a", muted: "#9b98ad",
-    cell: ["#eceafb", "#d3c9f7", "#ab8bef", "#7c4fe0", "#5b21b6"],
+    bg0: "#fbfaf5", bg1: "#f0efe6",
+    grid: "#16170f", gridOp: 0.07,
+    border: "rgba(22,23,15,.12)",
+    label: "#7f7d71", value: "#16170f", muted: "#a3a194",
+    cell: ["#e6e4d9", "#cfe39a", "#a5c94a", "#7a9f14", "#5d7c00"],
   },
 };
 
@@ -174,8 +174,8 @@ function shell(w, h, t, body, extraDefs = "") {
       <stop offset="0" stop-color="${t.bg0}"/><stop offset="1" stop-color="${t.bg1}"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#818cf8"><animate attributeName="stop-color" values="#818cf8;#a78bfa;#f472b6;#818cf8" dur="9s" repeatCount="indefinite"/></stop>
-      <stop offset="1" stop-color="#f472b6"><animate attributeName="stop-color" values="#f472b6;#818cf8;#a78bfa;#f472b6" dur="9s" repeatCount="indefinite"/></stop>
+      <stop offset="0" stop-color="#c6f432"><animate attributeName="stop-color" values="#c6f432;#ffb547;#ff6b5b;#c6f432" dur="9s" repeatCount="indefinite"/></stop>
+      <stop offset="1" stop-color="#ffb547"><animate attributeName="stop-color" values="#ffb547;#ff6b5b;#c6f432;#ffb547" dur="9s" repeatCount="indefinite"/></stop>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
       <path d="M28 0H0V28" fill="none" stroke="${t.grid}" stroke-opacity="${t.gridOp}" stroke-width="1"/>

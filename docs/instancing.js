@@ -137,9 +137,9 @@ void main() {
 
   // palette: indigo → violet → pink, matching the rest of the page
   const stops = [
-    [0.506, 0.549, 0.973],
-    [0.655, 0.545, 0.980],
-    [0.925, 0.282, 0.600],
+    [0.776, 0.957, 0.196],
+    [1.000, 0.710, 0.278],
+    [1.000, 0.420, 0.357],
   ];
   for (let i = 0; i < MAX; i++) {
     seeds[i * 2]     = Math.random();
@@ -301,11 +301,11 @@ void main() {
     sctx.clearRect(0, 0, w, h);
 
     const light = document.documentElement.dataset.theme === "light";
-    const bar = light ? "109,40,217" : "167,139,250";
+    const bar = light ? "93,124,0" : "198,244,50";
 
     // 16.7ms reference line — the 60 FPS budget
     const budget = h - (16.7 / 50) * h;
-    sctx.strokeStyle = light ? "rgba(15,12,40,.18)" : "rgba(255,255,255,.16)";
+    sctx.strokeStyle = light ? "rgba(22,23,15,.18)" : "rgba(255,255,255,.16)";
     sctx.setLineDash([3, 3]);
     sctx.beginPath();
     sctx.moveTo(0, budget);
@@ -318,7 +318,7 @@ void main() {
       const v = history[(hi + i) % history.length];
       if (!v) continue;
       const bh = Math.min(v / 50, 1) * h;
-      sctx.fillStyle = v > 16.7 ? "rgba(236,72,153,.75)" : `rgba(${bar},.65)`;
+      sctx.fillStyle = v > 16.7 ? "rgba(255,107,91,.8)" : `rgba(${bar},.65)`;
       sctx.fillRect(i * bw, h - bh, Math.max(bw - 0.6, 0.6), bh);
     }
   }

@@ -1,24 +1,24 @@
 <div align="center">
 
-<img width="100%" alt="WASD — Unity Mobile Game Developer" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/banner.svg" />
+<img width="100%" alt="Nguyen Minh Dong — Unity Mobile Game Developer" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/banner.svg" />
 
 <br/>
 
 <a href="https://tkctwasd.github.io/tkctwasd/">
-  <img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-tkctwasd.github.io-6366f1?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0d0b1e" />
+  <img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-tkctwasd.github.io-c6f432?style=for-the-badge&logo=googlechrome&logoColor=0d0e0b&labelColor=0d0e0b" />
 </a>
 <a href="mailto:dongnm@wasdmobile.com">
-  <img alt="Email" src="https://img.shields.io/badge/Email-dongnm@wasdmobile.com-a78bfa?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d0b1e" />
+  <img alt="Email" src="https://img.shields.io/badge/Email-dongnm@wasdmobile.com-ffb547?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d0e0b" />
 </a>
 <a href="https://github.com/tkctwasd?tab=repositories">
-  <img alt="Repositories" src="https://img.shields.io/badge/Repositories-explore-ec4899?style=for-the-badge&logo=github&logoColor=white&labelColor=0d0b1e" />
+  <img alt="Repositories" src="https://img.shields.io/badge/Repositories-explore-ff6b5b?style=for-the-badge&logo=github&logoColor=white&labelColor=0d0e0b" />
 </a>
 
 <br/><br/>
 
-<img alt="Profile views" src="https://komarev.com/ghpvc/?username=tkctwasd&style=flat-square&color=8b5cf6&label=profile+views" />
-<img alt="Focus" src="https://img.shields.io/badge/focus-mobile%20performance-8b5cf6?style=flat-square" />
-<img alt="Location" src="https://img.shields.io/badge/based%20in-Vietnam-ec4899?style=flat-square" />
+<img alt="Profile views" src="https://komarev.com/ghpvc/?username=tkctwasd&style=flat-square&color=c6f432&label=profile+views" />
+<img alt="Engine" src="https://img.shields.io/badge/engine-Unity%206%20·%202022.3-c6f432?style=flat-square" />
+<img alt="Location" src="https://img.shields.io/badge/based%20in-Vietnam-ffb547?style=flat-square" />
 <br/>
 <a href="https://github.com/tkctwasd/tkctwasd/actions/workflows/pages.yml"><img alt="Deploy portfolio" src="https://github.com/tkctwasd/tkctwasd/actions/workflows/pages.yml/badge.svg" /></a>
 <a href="https://github.com/tkctwasd/tkctwasd/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tkctwasd/tkctwasd/actions/workflows/ci.yml/badge.svg" /></a>
@@ -30,27 +30,24 @@
 
 ## Hi, I'm Dong 👋
 
-I build **mobile games in Unity** and spend most of my time on the unglamorous half of that
-sentence: draw calls, batching, memory churn, and frame pacing. My north star is simple —
-**a game should hold 60 FPS on the cheapest phone a player actually owns.**
+I make **casual mobile games in Unity** for iOS and Android. A new game rarely starts from an
+empty project: I clone the latest one, strip its content, keep the framework, and build the
+new mode on top. When the reference is a Roblox game, an AI-driven pipeline I built measures
+it, translates the Luau and helps rebuild it in Unity.
+
+Most of my week goes into making **the next game cheaper to build** than the last one.
 
 ```csharp
 public sealed class Wasd : MonoBehaviour
 {
-    public string  Role      => "Unity Mobile Game Developer";
+    public string   Role      => "Unity Mobile Game Developer";
     public string[] Platforms => new[] { "iOS", "Android" };
+    public string[] Pipeline  => new[] { "analyze", "measure", "translate", "build", "ship", "remember" };
 
-    public string[] Obsessions => new[]
+    void Start()
     {
-        "GPU instancing & the render pipeline",
-        "Burst + Jobs, allocation-free gameplay loops",
-        "Custom HLSL / Shader Graph",
-        "Idle & gacha economy systems",
-    };
-
-    void Update()
-    {
-        while (Coffee > 0f) Ship();
+        var game = Project.CloneLatest().StripContent().KeepFramework();
+        while (!game.IsShipped) game.Build(AI.Assist);
     }
 }
 ```
@@ -60,23 +57,18 @@ public sealed class Wasd : MonoBehaviour
 
 <br/>
 
-Mình là **Nguyễn Minh Đông**, làm **game mobile bằng Unity**. Phần lớn thời gian của mình
-dành cho những thứ ít hào nhoáng nhất: **draw call, batching, memory và frame pacing**.
-Mục tiêu rất đơn giản — **game phải giữ được 60 FPS trên chiếc điện thoại rẻ nhất mà người
-chơi thực sự đang dùng.**
+Mình là **Nguyễn Minh Đông**, làm **game mobile casual bằng Unity** cho iOS và Android.
+Game mới hiếm khi bắt đầu từ project trống: mình clone game mới nhất, dọn nội dung cũ, giữ
+framework và dựng mode mới lên trên. Khi game tham khảo là một game Roblox, có một pipeline
+AI tự xây để đo game gốc, chuyển mã Luau và hỗ trợ dựng lại trong Unity.
 
-**Mình làm qua toàn bộ vòng đời một game mobile:**
+**Mình làm gì:**
 
-- **Gameplay** — physics & collider, Animator, particle/VFX, Canvas & UI đa độ phân giải
-- **Rendering** — GPU instancing, SRP Batcher, giảm draw call, custom shader HLSL
-- **Hiệu năng & DOTS** — Burst + Jobs, DOTS/ECS, pooling, không allocation giữa trận, frame pacing
-- **Multiplayer** — đồng bộ trạng thái realtime, kiến trúc client/host, xử lý độ trễ
-- **Build & phát hành** — dung lượng build, ASTC, Addressables, build iOS lẫn Android, lên cả hai store
-- **Dữ liệu & LiveOps** — Firebase Analytics, đọc chỉ số để cải thiện sản phẩm, remote config, ad mediation
-- **Tooling** — tool cho Unity Editor, Python cho pipeline, Luau cho Roblox
-
-**Đang làm:** một game *keyboard* dùng GPU-instanced rendering, một game *brainrot idle/gacha*,
-và một *endless runner*.
+- **Game** — casual / hyper-casual trên Unity 6 và 2022.3, URP, physics & ragdoll, bot AI, nhiều mode trong một game
+- **Framework 4 tầng** — package UPM → `_CORE` → `_ROOT/Script` → `_MODES`, phụ thuộc một chiều, tính năng tốt được đưa xuống framework cho game sau
+- **Port Roblox → Unity** — phân tích (GO / NO-GO, GDD), đo số liệu game gốc, chuyển Luau → C#, dựng lại và đối chiếu hai bên
+- **Monetization** — AppLovin MAX, Unity IAP v5, Firebase Analytics / Remote Config, Adjust / AppsFlyer, playable ads với Luna
+- **Tool & AI** — bộ skill Claude Code, MCP server làm kho nhớ, Port Studio, extension VS Code `luau2unity`
 
 **Liên hệ:** [dongnm@wasdmobile.com](mailto:dongnm@wasdmobile.com) ·
 [Portfolio](https://tkctwasd.github.io/tkctwasd/)
@@ -85,59 +77,73 @@ và một *endless runner*.
 
 ---
 
-## 🎯 What I'm working on
+## 🎮 Games
 
-| Project | What it is | Status |
-| :-- | :-- | :-- |
-| **Keyboard Game** | Rhythm/typing game rendered with a single GPU-instanced draw call for the whole key grid | 🟣 In development |
-| **Brainrot Idle** | Idle + gacha loop with an offline-progress simulator and a tuned economy curve | 🟣 In development |
-| **Endless Runner** | Procedural chunk streaming, object pooling, zero mid-run allocations | 🟡 Prototype |
-| **Game factory toolchain** | Four-layer Unity framework carried game to game, driven by AI tooling (Unity MCP, pattern knowledge base, reference-to-Unity pipeline) | 🟢 In daily use |
+| Title | Year | Engine | Notes |
+| :-- | :-- | :-- | :-- |
+| **Master Escape: Prison Obby** | 2025 | Unity 2022.3 | Obby-style prison break, one-thumb controls |
+| **Cheese Exit: Run Multi-mode** | 2025 – 26 | Unity 2022.3 | Escape runner, then a multi-mode update: nine maps + a Steal Egg mode |
+| **Smash Egg: Run N Collect** | 2026 | Unity 6 | Animal line · the current template every new project is cloned from |
+| **Hyper Ragdoll** | 2026 | Unity 6 | 🟡 In development · physics-driven ragdoll action |
+| **Throw Food For Animals** | 2026 | Unity 6 | 🟡 In development · next title in the Animal line |
 
-> Repos are opened up as each project reaches a shippable state — the ones already public are
-> pinned below.
+Plus **playable ads** cut from the same games with Luna Playable.
 
 ---
 
-## 🛠️ What I cover
+## 🏭 How a game gets made
+
+```
+ analyze ──► measure ──► translate ──► build ──► ship ──► remember ─┐
+    ▲                                                               │
+    └───────────────── the next game starts here ◄──────────────────┘
+```
+
+| Stage | What happens | Tool |
+| :-- | :-- | :-- |
+| **Analyze** | Pull a Roblox game's numbers, write market docs and a GO / NO-GO call, then the mobile GDD | `bot-analytics` agent |
+| **Measure** | Inspect the live reference — scene tree, scripts, remotes, real speeds and costs | [roblox-executor-mcp](https://github.com/tkctwasd/roblox-executor-mcp) |
+| **Translate** | Luau → C# skeleton that keeps structure and comments, maps Roblox APIs, marks TODOs | `luau2unity` (VS Code + CLI) |
+| **Build** | Clone the latest game, keep the framework, build the new mode; Claude drives the Editor | [unity-mcp](https://github.com/tkctwasd/unity-mcp) |
+| **Ship** | Ads, IAP, analytics, remote config and revenue tracking from one package | [monetization package](https://github.com/tkctwasd/com.mjgame.nmd.nkl.20.monetization) |
+| **Remember** | Patterns, pitfalls and rules go into a scored knowledge base for the next port | `mcp-memory` |
+
+---
+
+## 🧱 One framework, four layers
+
+Dependencies point one way only — a layer never knows about the one above it, so a feature
+proven in one game can be promoted down and reused by the next.
+
+| Layer | Path | Holds |
+| :-- | :-- | :-- |
+| 4 · Game modes | `_MODES/` | What makes this game this game. Thrown away on clone |
+| 3 · Shared game layer | `_ROOT/Script/` | Player modules, bot & enemy AI, maps, tutorial, boosters, UI modes |
+| 2 · Core | `_CORE/` | Only what ~80% of game types need: save, UI, pooling, FSM, audio, camera, joystick |
+| 1 · Packages | UPM | Locked infrastructure, versioned, never references gameplay |
+
+---
+
+## 🛠️ Stack
 
 <div align="center">
 
-<img alt="Engine and languages" src="https://skillicons.dev/icons?i=unity,cs,cpp,python,lua,js,git,github&theme=dark" />
+<img alt="Engine and languages" src="https://skillicons.dev/icons?i=unity,cs,python,lua,nodejs,vue,git,github&theme=dark" />
 <br/>
-<img alt="Tools and services" src="https://skillicons.dev/icons?i=firebase,githubactions,visualstudio,vscode,blender,figma,docker,linux&theme=dark" />
+<img alt="Tools and services" src="https://skillicons.dev/icons?i=firebase,githubactions,vscode,visualstudio,blender,mongodb,figma,windows&theme=dark" />
 
 </div>
 
-Six domains, all of them touched in shipped work rather than tutorials. The point isn't the list —
-it's that a decision in one row is usually a decision in another.
-
-| Domain | |
+| | |
 | :-- | :-- |
-| **Gameplay** | Physics & colliders · Animator & state machines · Particles / VFX · Canvas & responsive UI · Input System · Scene & prefab architecture |
-| **Rendering & shaders** | URP · GPU instancing · SRP Batcher · HLSL & Shader Graph · Material property blocks · Overdraw & transparency budget |
-| **Performance & DOTS** | Profiler & Frame Debugger · Burst + Job System · DOTS / ECS · GC & object pooling · Frame pacing & thermal · IL2CPP |
-| **Multiplayer & netcode** | Realtime state sync · Client / host architecture · Latency handling · Sessions & matchmaking · Serialization & bandwidth |
-| **Build & release** | Build size & ASTC · Shader stripping · Addressables · iOS build, signing & provisioning · Android build & keystore · App Store Connect · Play Console |
-| **Data, LiveOps & tooling** | Firebase Analytics · Event design & funnels · Metrics → product decisions · Remote config & A/B · Ad mediation & IAP · Editor tools, Python pipelines, CI |
+| **Engine** | Unity 6 · Unity 2022.3 · URP · C# · IL2CPP · Physics & ragdoll · Animator · Input System |
+| **Ship & grow** | AppLovin MAX · Unity IAP v5 · Firebase Analytics & Remote Config · Adjust · AppsFlyer · Luna Playable |
+| **Tooling & AI** | Claude Code skills · MCP (Unity, Roblox, Blender) · Python · Node.js · VS Code extensions · GitHub Actions |
+| **Also** | Luau / Roblox · Vue 3 · Express · MongoDB |
 
-> 🔴 **Rather see it than read it?** The portfolio has a
+> 🟢 **Rather see it than read it?** The portfolio has a
 > [live WebGL2 instancing demo](https://tkctwasd.github.io/tkctwasd/#demo) — drag the count up,
 > flip from *naive* to *instanced*, and watch the real draw-call counter drop from thousands to one.
-
----
-
-## ⚡ Performance playbook
-
-A few things I reach for before anyone says the word "optimize":
-
-| Symptom | Usual cause | What I do |
-| :-- | :-- | :-- |
-| Draw calls in the hundreds | Per-object materials, dynamic batching giving up | Material property blocks → **GPU instancing**, keep the SRP Batcher's cache warm |
-| Frame spikes every few seconds | GC from per-frame allocations | Move hot loops to **Burst + Jobs**, pool everything, `NativeArray` over `List` |
-| Long cold start | Everything in the first scene | **Addressables** + async warm-up, defer non-critical systems past the first frame |
-| Thermal throttling after 10 min | Overdraw and full-rate rendering | Cut transparent layers, cap frame rate deliberately, resolution scaling on weak GPUs |
-| Huge build size | Uncompressed textures, unused shader variants | ASTC per platform, shader stripping, dependency audit |
 
 ---
 
@@ -164,12 +170,7 @@ A few things I reach for before anyone says the word "optimize":
 </div>
 
 > Rendered daily by [`.github/workflows/stats.yml`](.github/workflows/stats.yml) straight from the
-> GitHub GraphQL API into [`assets/generated/`](assets/generated/) — self-hosted, so there is no
-> third-party service left to go dark.
-
----
-
-## 🐍 Contribution graph, eaten
+> GitHub GraphQL API into [`assets/generated/`](assets/generated/).
 
 <div align="center">
 
@@ -181,36 +182,26 @@ A few things I reach for before anyone says the word "optimize":
 
 </div>
 
-> Generated daily by [`.github/workflows/snake.yml`](.github/workflows/snake.yml) and published to
-> the [`output`](https://github.com/tkctwasd/tkctwasd/tree/output) branch.
-
 ---
 
-## 📌 Pinned work
+## 📌 Public repositories
 
 | Repository | What it is |
 | :-- | :-- |
-| [**com.mjgame.nmd.nkl.20**](https://github.com/tkctwasd/com.mjgame.nmd.nkl.20) | Core 3.0 UPM package behind every game — UI, modular save (`DataModule`), pooling, FSM, audio, camera, joystick, indicators and Editor tools; never references game code |
-| [**com.mjgame.nmd.nkl.20.monetization**](https://github.com/tkctwasd/com.mjgame.nmd.nkl.20.monetization) | Monetization UPM package — AppLovin MAX ads, Unity IAP v5, Firebase Analytics / Remote Config, Adjust / AppsFlyer revenue tracking, in-app review |
-| [**unity-mcp**](https://github.com/tkctwasd/unity-mcp) <sub>fork</sub> | MCP bridge that lets an AI assistant drive the Unity Editor — part of my daily build/test loop |
-| [**roblox-executor-mcp**](https://github.com/tkctwasd/roblox-executor-mcp) <sub>fork</sub> | MCP server for inspecting live game clients when measuring reference games |
-
-<div align="center">
-<a href="https://github.com/tkctwasd?tab=repositories">
-  <img alt="Browse all repositories" src="https://img.shields.io/badge/Browse_all_repositories-0d0b1e?style=for-the-badge&logo=github&logoColor=a78bfa" />
-</a>
-</div>
+| [**com.mjgame.nmd.nkl.20**](https://github.com/tkctwasd/com.mjgame.nmd.nkl.20) | Core UPM package behind every game — UI, modular save (`DataModule`), pooling, FSM, audio, camera, joystick, indicators, Editor tools |
+| [**com.mjgame.nmd.nkl.20.monetization**](https://github.com/tkctwasd/com.mjgame.nmd.nkl.20.monetization) | AppLovin MAX ads, Unity IAP v5, Firebase Analytics / Remote Config, Adjust / AppsFlyer revenue tracking, in-app review |
+| [**unity-mcp**](https://github.com/tkctwasd/unity-mcp) <sub>fork</sub> | Lets an AI assistant drive the Unity Editor — the build/test half of my daily loop |
+| [**roblox-executor-mcp**](https://github.com/tkctwasd/roblox-executor-mcp) <sub>fork</sub> | MCP server for inspecting live Roblox clients when measuring a reference game |
+| [**com.app.mymusic**](https://github.com/tkctwasd/com.app.mymusic) | Side project: personal music PWA with a “Studio” UI that recolours from the cover art (Vue 3 + Express) |
 
 ---
 
 <div align="center">
 
-### Want the long version?
-
-The full portfolio — projects, breakdowns, and how I work — lives here:
+### Got a game to build or port?
 
 <a href="https://tkctwasd.github.io/tkctwasd/">
-  <img alt="Open portfolio" src="https://img.shields.io/badge/→%20tkctwasd.github.io/tkctwasd-6366f1?style=for-the-badge&labelColor=0d0b1e" />
+  <img alt="Open portfolio" src="https://img.shields.io/badge/→%20tkctwasd.github.io/tkctwasd-c6f432?style=for-the-badge&labelColor=0d0e0b" />
 </a>
 
 <br/>
