@@ -1,21 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="WASD - Nguyen Minh Dong, Unity Mobile Game Developer">
   <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c59a4"/><stop offset="0.4" stop-color="#1b9de2"/><stop offset="0.65" stop-color="#35c1f1"/><stop offset="1" stop-color="#5ce07a"/>
+    </linearGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1.1" fill="#f1f0e8" fill-opacity="0.09"/>
+      <circle cx="12" cy="12" r="1.1" fill="#eef3fb" fill-opacity="0.09"/>
     </pattern>
     <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0d0e0b" stop-opacity="1"/>
-      <stop offset="0.55" stop-color="#0d0e0b" stop-opacity="0.2"/>
-      <stop offset="1" stop-color="#0d0e0b" stop-opacity="0"/>
+      <stop offset="0" stop-color="#0a1020" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#0a1020" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0a1020" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="c0"><rect x="80" y="214" width="0" height="26"><animate attributeName="width" values="0;470;470;0;0" keyTimes="0;0.25;0.75;0.9;1" dur="12s" begin="0s" repeatCount="indefinite"/></rect></clipPath>
     <clipPath id="c1"><rect x="80" y="214" width="0" height="26"><animate attributeName="width" values="0;0;470;470;0;0" keyTimes="0;0.33;0.58;0.75;0.9;1" dur="12s" begin="4s" repeatCount="indefinite"/></rect></clipPath>
     <style>
-      .k  { fill: #24251f; stroke: #2a2b24; }
-      .ks { fill: #0a0b08; }
-      .kt { font: 700 30px 'JetBrains Mono', Consolas, monospace; fill: #f1f0e8; }
-      .on .k  { fill: #c6f432; stroke: #c6f432; }
-      .on .kt { fill: #0d0e0b; }
+      .k  { fill: #17223a; stroke: #22304d; }
+      .ks { fill: #060b16; }
+      .kt { font: 700 30px 'JetBrains Mono', Consolas, monospace; fill: #eef3fb; }
+      .on .k  { fill: url(#edge); stroke: none; }
+      .on .kt { fill: #ffffff; }
       .press { animation: press 4s infinite; }
       .press2 { animation: press 4s 1s infinite; }
       .press3 { animation: press 4s 2s infinite; }
@@ -24,22 +27,22 @@
     </style>
   </defs>
 
-  <rect width="1200" height="300" rx="18" fill="#0d0e0b"/>
+  <rect width="1200" height="300" rx="18" fill="#0a1020"/>
   <rect width="1200" height="300" rx="18" fill="url(#dots)"/>
   <rect width="1200" height="300" rx="18" fill="url(#fade)"/>
-  <rect x="0.5" y="0.5" width="1199" height="299" rx="18" fill="none" stroke="#2a2b24"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="18" fill="none" stroke="#22304d"/>
 
   <!-- eyebrow -->
-  <circle cx="88" cy="70" r="5" fill="#c6f432"/>
-  <text x="102" y="75" font-family="'JetBrains Mono',Consolas,monospace" font-size="14" fill="#b4b2a5">UNITY MOBILE GAME DEVELOPER · VIETNAM</text>
+  <circle cx="88" cy="70" r="5" fill="#35c1f1"/>
+  <text x="102" y="75" font-family="'JetBrains Mono',Consolas,monospace" font-size="14" fill="#a9b6cc">UNITY MOBILE GAME DEVELOPER · VIETNAM</text>
 
   <!-- name -->
-  <text x="78" y="148" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="66" font-weight="800" fill="#f1f0e8" letter-spacing="-2">Nguyen Minh <tspan fill="#c6f432">Dong</tspan></text>
-  <text x="82" y="186" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" fill="#b4b2a5">Casual mobile games · Roblox → Unity ports · AI-driven game factory</text>
+  <text x="78" y="148" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="66" font-weight="800" fill="#eef3fb" letter-spacing="-2">Nguyen Minh <tspan fill="url(#edge)">Dong</tspan></text>
+  <text x="82" y="186" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" fill="#a9b6cc">Casual mobile games · Roblox → Unity ports · AI-driven game factory</text>
 
   <!-- typed line -->
-  <text x="82" y="233" font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#c6f432">&gt;</text>
-  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#f1f0e8">
+  <text x="82" y="233" font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#35c1f1">&gt;</text>
+  <g font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#eef3fb">
     <text x="100" y="233" clip-path="url(#c0)">clone → strip → build → ship → repeat</text>
     <text x="100" y="233" clip-path="url(#c1)">roblox reference → unity mobile build</text>
   </g>

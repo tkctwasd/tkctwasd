@@ -203,8 +203,8 @@
 
     function draw() {
       const light = root.dataset.theme === "light";
-      const base = light ? "22, 23, 15" : "241, 240, 232";
-      const hot  = light ? "93, 124, 0" : "198, 244, 50";
+      const base = light ? "11, 26, 51" : "238, 243, 251";
+      const hot  = light ? "0, 120, 212" : "53, 193, 241";
       t += 0.012;
       ctx.clearRect(0, 0, w, h);
 

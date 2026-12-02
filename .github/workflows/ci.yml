@@ -33,5 +33,5 @@ jobs:
       - name: Check README links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --max-retries 2 --exclude 'komarev\.com' --exclude 'mailto:' --exclude 'tkctwasd\.github\.io' README.md
+          args: --no-progress --max-retries 2 --exclude 'komarev\.com' --exclude 'mailto:' --exclude 'tkctwasd\.github\.io' --exclude 'assets/generated/' --exclude '/output/snake' README.md
           fail: true

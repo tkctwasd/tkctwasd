@@ -5,20 +5,20 @@
 <br/>
 
 <a href="https://tkctwasd.github.io/tkctwasd/">
-  <img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-tkctwasd.github.io-c6f432?style=for-the-badge&logo=googlechrome&logoColor=0d0e0b&labelColor=0d0e0b" />
+  <img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-tkctwasd.github.io-35c1f1?style=for-the-badge&logo=googlechrome&logoColor=0a1020&labelColor=0a1020" />
 </a>
 <a href="mailto:dongnm@wasdmobile.com">
-  <img alt="Email" src="https://img.shields.io/badge/Email-dongnm@wasdmobile.com-ffb547?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0d0e0b" />
+  <img alt="Email" src="https://img.shields.io/badge/Email-dongnm@wasdmobile.com-5ce07a?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0a1020" />
 </a>
 <a href="https://github.com/tkctwasd?tab=repositories">
-  <img alt="Repositories" src="https://img.shields.io/badge/Repositories-explore-ff6b5b?style=for-the-badge&logo=github&logoColor=white&labelColor=0d0e0b" />
+  <img alt="Repositories" src="https://img.shields.io/badge/Repositories-explore-0078d4?style=for-the-badge&logo=github&logoColor=white&labelColor=0a1020" />
 </a>
 
 <br/><br/>
 
-<img alt="Profile views" src="https://komarev.com/ghpvc/?username=tkctwasd&style=flat-square&color=c6f432&label=profile+views" />
-<img alt="Engine" src="https://img.shields.io/badge/engine-Unity%206%20·%202022.3-c6f432?style=flat-square" />
-<img alt="Location" src="https://img.shields.io/badge/based%20in-Vietnam-ffb547?style=flat-square" />
+<img alt="Profile views" src="https://komarev.com/ghpvc/?username=tkctwasd&style=flat-square&color=35c1f1&label=profile+views" />
+<img alt="Engine" src="https://img.shields.io/badge/engine-Unity%206%20·%202022.3-35c1f1?style=flat-square" />
+<img alt="Location" src="https://img.shields.io/badge/based%20in-Vietnam-5ce07a?style=flat-square" />
 <br/>
 <a href="https://github.com/tkctwasd/tkctwasd/actions/workflows/pages.yml"><img alt="Deploy portfolio" src="https://github.com/tkctwasd/tkctwasd/actions/workflows/pages.yml/badge.svg" /></a>
 <a href="https://github.com/tkctwasd/tkctwasd/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tkctwasd/tkctwasd/actions/workflows/ci.yml/badge.svg" /></a>
@@ -141,46 +141,21 @@ proven in one game can be promoted down and reused by the next.
 | **Tooling & AI** | Claude Code skills · MCP (Unity, Roblox, Blender) · Python · Node.js · VS Code extensions · GitHub Actions |
 | **Also** | Luau / Roblox · Vue 3 · Express · MongoDB |
 
-> 🟢 **Rather see it than read it?** The portfolio has a
-> [live WebGL2 instancing demo](https://tkctwasd.github.io/tkctwasd/#demo) — drag the count up,
-> flip from *naive* to *instanced*, and watch the real draw-call counter drop from thousands to one.
-
 ---
 
 ## 📊 GitHub in numbers
 
-<div align="center">
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/stats-dark.svg" />
-  <img height="214" alt="Profile stats" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/stats-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/overview-dark.svg" />
+  <img width="100%" alt="GitHub stats: contributions, languages and activity" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/overview-light.svg" />
 </picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/langs-dark.svg" />
-  <img height="214" alt="Top languages" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/langs-light.svg" />
-</picture>
-
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/graph-dark.svg" />
-  <img alt="Contribution graph" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/main/assets/generated/graph-light.svg" />
-</picture>
-
-</div>
-
-> Rendered daily by [`.github/workflows/stats.yml`](.github/workflows/stats.yml) straight from the
-> GitHub GraphQL API into [`assets/generated/`](assets/generated/).
-
-<div align="center">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tkctwasd/tkctwasd/output/snake.svg" />
-  <img alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/output/snake.svg" />
+  <img width="100%" alt="Snake eating the contribution graph" src="https://raw.githubusercontent.com/tkctwasd/tkctwasd/output/snake.svg" />
 </picture>
 
-</div>
+<sub>Rendered daily from the GitHub GraphQL API by <a href=".github/workflows/stats.yml"><code>stats.yml</code></a> and <a href=".github/workflows/snake.yml"><code>snake.yml</code></a> — self-hosted, no third-party card service.</sub>
 
 ---
 
@@ -201,7 +176,7 @@ proven in one game can be promoted down and reused by the next.
 ### Got a game to build or port?
 
 <a href="https://tkctwasd.github.io/tkctwasd/">
-  <img alt="Open portfolio" src="https://img.shields.io/badge/→%20tkctwasd.github.io/tkctwasd-c6f432?style=for-the-badge&labelColor=0d0e0b" />
+  <img alt="Open portfolio" src="https://img.shields.io/badge/→%20tkctwasd.github.io/tkctwasd-35c1f1?style=for-the-badge&labelColor=0a1020" />
 </a>
 
 <br/>

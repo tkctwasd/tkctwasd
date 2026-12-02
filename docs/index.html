@@ -7,7 +7,7 @@
 <meta name="description" content="Unity mobile game developer from Vietnam. Casual games built on a four-layer framework, Roblox-to-Unity ports, and AI tooling that turns a reference into a store build." />
 <meta name="author" content="Nguyen Minh Dong" />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#0d0e0b" />
+<meta name="theme-color" content="#0a1020" />
 <link rel="canonical" href="https://tkctwasd.github.io/tkctwasd/" />
 
 <meta property="og:type" content="website" />
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nguyen Minh Dong","alternateName":"WASD","jobTitle":"Unity Mobile Game Developer","url":"https://tkctwasd.github.io/tkctwasd/","email":"mailto:dongnm@wasdmobile.com","sameAs":["https://github.com/tkctwasd"],"address":{"@type":"PostalAddress","addressCountry":"VN"}}</script>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c6f432'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%230d0e0b' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230078d4'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,7 +40,6 @@
     <a href="#games"     data-en="Games"     data-vi="Game">Games</a>
     <a href="#framework" data-en="Framework" data-vi="Framework">Framework</a>
     <a href="#tools"     data-en="Tools"     data-vi="Công cụ">Tools</a>
-    <a href="#demo"      data-en="Demo"      data-vi="Demo">Demo</a>
     <a href="#contact"   data-en="Contact"   data-vi="Liên hệ">Contact</a>
   </nav>
 
@@ -343,63 +342,10 @@
     </p>
   </section>
 
-  <!-- ─────────────────────────── DEMO ─────────────────────────── -->
-  <section class="section" id="demo">
-    <div class="section__head reveal">
-      <span class="tag mono">05</span>
-      <h2 data-en="Draw calls, live" data-vi="Draw call, chạy trực tiếp">Draw calls, live</h2>
-    </div>
-    <p class="section__lede reveal"
-       data-en="Cheap phones are the audience, so batching matters. Real WebGL2, real instancing — the counter reads the actual draw calls issued per frame. Drag the slider up, then flip to Instanced."
-       data-vi="Người chơi dùng máy rẻ, nên batching rất quan trọng. WebGL2 thật, instancing thật — bộ đếm đọc đúng số lệnh vẽ phát ra mỗi frame. Kéo thanh trượt lên cao, rồi bật sang Instanced.">
-      Real WebGL2, real instancing, real numbers.
-    </p>
-
-    <div class="demo reveal">
-      <div class="demo__stage">
-        <canvas id="glDemo" role="img" aria-label="GPU instancing demo"></canvas>
-
-        <div class="demo__hud" id="glHud">
-          <div class="hud"><span class="hud__k" data-en="draw calls" data-vi="draw call">draw calls</span><span class="hud__v" id="hudDraws">—</span></div>
-          <div class="hud"><span class="hud__k">fps</span><span class="hud__v" id="hudFps">—</span></div>
-          <div class="hud"><span class="hud__k" data-en="frame" data-vi="frame">frame</span><span class="hud__v" id="hudMs">—</span></div>
-          <canvas class="hud__spark" id="hudSpark" width="360" height="60" aria-hidden="true"></canvas>
-        </div>
-
-        <div class="demo__fallback" id="glFallback" hidden>
-          <p data-en="This browser doesn't expose WebGL2, so the live demo can't run here."
-             data-vi="Trình duyệt này không hỗ trợ WebGL2 nên demo trực tiếp không chạy được.">
-            This browser doesn't expose WebGL2.
-          </p>
-        </div>
-      </div>
-
-      <div class="demo__panel">
-        <div class="seg" role="group" aria-label="Render mode">
-          <button class="seg__btn is-on" type="button" data-mode="naive">Naive</button>
-          <button class="seg__btn" type="button" data-mode="instanced">Instanced</button>
-        </div>
-
-        <label class="ctrl">
-          <span class="ctrl__label"><span data-en="quads" data-vi="số quad">quads</span> <b id="countLabel" class="mono">2,000</b></span>
-          <input type="range" id="countRange" min="100" max="20000" step="100" value="2000" />
-        </label>
-
-        <p class="demo__note"
-           data-en="Naive issues one draw call per quad — the way a scene looks when every object carries its own material. Instanced uploads the per-quad data once and issues exactly one call, which is what a material property block plus GPU instancing buys you in Unity."
-           data-vi="Naive phát một draw call cho mỗi quad — đúng như khi mỗi object mang material riêng. Instanced đẩy dữ liệu từng quad lên một lần rồi phát đúng một lệnh vẽ, chính là thứ mà material property block cộng GPU instancing mang lại trong Unity.">
-          Naive issues one draw call per quad; instanced issues exactly one.
-        </p>
-
-        <button class="btn btn--ghost demo__reset" type="button" id="glPause">Pause</button>
-      </div>
-    </div>
-  </section>
-
   <!-- ─────────────────────────── STACK ─────────────────────────── -->
   <section class="section" id="stack">
     <div class="section__head reveal">
-      <span class="tag mono">06</span>
+      <span class="tag mono">05</span>
       <h2 data-en="Stack" data-vi="Công nghệ">Stack</h2>
     </div>
 
@@ -426,7 +372,7 @@
   <!-- ─────────────────────────── CONTACT ─────────────────────────── -->
   <section class="section section--contact" id="contact">
     <div class="contact reveal">
-      <span class="tag mono">07</span>
+      <span class="tag mono">06</span>
       <h2 data-en="Got a game to build or port?" data-vi="Có game cần làm hay cần port?">Got a game to build or port?</h2>
       <p data-en="Open to casual mobile projects, Roblox → Unity ports, and Unity tooling. Email is the fastest way to reach me."
          data-vi="Sẵn sàng nhận dự án game mobile casual, port Roblox → Unity và làm tool Unity. Email là cách nhanh nhất để liên hệ.">
@@ -447,6 +393,5 @@
 </footer>
 
 <script src="app.js"></script>
-<script src="instancing.js"></script>
 </body>
 </html>
